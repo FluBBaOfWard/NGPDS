@@ -547,6 +547,7 @@ Bit 6-4 & 2-0 is the priority, a value of 7 is the same as 0.
 6C00 L		: Game's entrypoint / 0x00FF970A for bios menu.
 6C04 W		: Game's catalogue id / 0xFFFF for bios menu.
 6C06 B		: Game's sub-catalogue id / 0x00 for bios menu.
+6C07 B		: ???
 6C08->6C13	: Game's name / "NEOGEOPocket" for bios menu.
 
 6C14 W		: Addition of 6C25-6C2B, 6F87 & 6F94. Check to see if setup is needed
@@ -562,7 +563,7 @@ Bit 6-4 & 2-0 is the priority, a value of 7 is the same as 0.
 				Bit 1	= Sub battery ok? 1= ok, 0=fail.
 				Bit 2-7 = ???
 6C22 B		: Sub battery counter?
-6C23 B		: ?
+6C23 B		: ???
 
 6C24 B		: Readable copy of 0070.
 6C25 B		: Readable copy of 0071. // Mono BIOS requires 0xDC to skip setup.
@@ -577,17 +578,21 @@ Bit 6-4 & 2-0 is the priority, a value of 7 is the same as 0.
 
 6C2D B		: 0x60?
 
+6C2E-6C33	: ???
+
 6C34 B		: RTC Alarm hour, BCD, used during setting.
 6C35 B		: RTC Alarm minute, BCD, used during setting.
 6C36 B		: RTC Alarm day of week
 
-6C3D B		: Tomorows day of month. Last day for alarm?
-6C3E B		: Tomorows day of month. Last day for alarm?
+6C37-6C3C	: ???
+
+6C3D B		: Tomorrows day of month. Last day for alarm?
+6C3E B		: Tomorrows day of month. Last day for alarm?
 6C3F B		: RTC Alarm hour, BCD, used when alarm on.
 6C40 B		: RTC Alarm minute, BCD, used when alarm on.
 6C41 B		: RTC Alarm day of week
 
-6C42 B		: Tomorows day of month. Last day for alarm?
+6C42 B		: Tomorrows day of month. Last day for alarm?
 6C43 B		: RTC Alarm hour, BCD, used when alarm on (user/game?).
 6C44 B		: RTC Alarm minute, BCD, used when alarm on (user/game?).
 6C45 B		: RTC Alarm day of week
@@ -604,10 +609,14 @@ Bit 6-4 & 2-0 is the priority, a value of 7 is the same as 0.
 
 6C49-6C4C	: Used during SWI 1 as function pointer.
 
-6C55 B		: Game Type 
+6C4D-6C54	: ???
+
+6C55 B		: Game Type
 				00 = Bios Menu (Catalogue == 0xFFFF)
 				01 = Game
 				02 = Developer mode? (Catalogue == 0xFFFE)
+
+6C56 B		: ???
 
 6C57 B		: Copy of CPU Speed
 				Bit 0-2 = Value 0-4 = 6.144MHz - 384KHz
@@ -629,7 +638,11 @@ Bit 6-4 & 2-0 is the priority, a value of 7 is the same as 0.
 6C5C B		: Copy of byte from 0x9FFFF7, compared to 0xCC
 6C5D B		: Copy of byte from 0x9FFFF8, compared to 0x33
 
+6C5E B		: ???
+
 6C5F B		: Used by joypad reading routine (last value?).
+
+6C60 B		: ???
 
 6C61 B		: Set to 0xFF during battery measure, set to 0 after.
 
@@ -644,10 +657,14 @@ Bit 6-4 & 2-0 is the priority, a value of 7 is the same as 0.
 6C6B B		: Copy of sub-catalogue id (0x6C06) (Last run game?).
 6C6C->6C77	: Copy of Game's name (Last run game?).
 
+6C78-6C79	: ???
+
 6C7A W		: ? Set to 0xA5A5 just before HALT, also set/compared to 0x5A5A
 6C7C W		: System running or halt? 0xA55A = Halt, 0x5AA5 = Running.
 
 6C7E B		: Flash valid?
+
+6C7F B		: ???
 
 6C80-6CBF	: Serial Comms Transmit buffer?
 6CC0-6CFF	: Serial Comms Receive buffer?
@@ -660,6 +677,8 @@ Bit 6-4 & 2-0 is the priority, a value of 7 is the same as 0.
 6D05 B		: Serial Comms status flag? 0xFF is Error?
 6D06 B		: Serial Comms flag?
 
+6D07-6D7F	: ???
+
 6D80-6D9F	: Z80 communication buffer.
 6DA0 B		: Z80 com buffer pointer, 0x00-0x1F.
 6DA1 B		: Z80 com buffer pointer compare?
@@ -669,19 +688,23 @@ Bit 6-4 & 2-0 is the priority, a value of 7 is the same as 0.
 				Bit 6 = ???
 				Bit 7 = Timer3 setup? : 1 = yes, 0 = no
 6DA3 B		: ??? not used?
-6DA4 B		: Inverted value of data sent to Z80?
+6DA4 B		: Inverted value of command sent to Z80?
 
-6E80 B		: ??? Watchdog running? Something to do with Gametype & Watchdog?
+6DA5-6E7F	: ???
+
+6E80 B		: Watchdog running. 0xFF = disabled.
+
+6E81		: ???
 
 6E82 W		: Copy of catalogue id (0x6C04)
 6E84 B		: Copy of sub-catalogue id (0x6C06)
 
 6E85 B		: Copy of COMM status (0xB2)
 
-6E86 B		: Flash Device ID / Size?
-				0x0A = 4Mbit?
-				0x12 = 8Mbit?
-				0x22 = 16Mbit?
+6E86 B		: Last flash-block index.
+				0x0A = 4Mbit.
+				0x12 = 8Mbit.
+				0x22 = 16Mbit.
 6E87 B		: Flash Manufacturer ID.
 				0x00 = Not present
 				0x01 = Toshiba
@@ -690,11 +713,16 @@ Bit 6-4 & 2-0 is the priority, a value of 7 is the same as 0.
 
 6E88 B		: ???	0x01 Written at reset?
 
+6E89-6E8A	: ???
+
 6E8B B		: ???	Function pointer for System VBlank 7?
 				00 - 07 = Function
 
+6E8C-6E94	: ???
+
 6E95 W		: Run setup if not 0x4E50(/"NP"?)
 
+6E97-6F7F	: ???
 
 6F80 W		: Battery Voltage, Maximum value 0x3FF, see 0x0060.
 				;@ Max = 0x3FF
@@ -796,6 +824,8 @@ Bit 6-4 & 2-0 is the priority, a value of 7 is the same as 0.
 				0x00 = Mono mode
 				0x10 = Color mode
 
+6F96-6FB7	: ???
+
 6FB8 L		: 00:Software Interrupt (SWI 3)
 6FBC L		: 01:Software Interrupt (SWI 4)
 6FC0 L		: 02:Software Interrupt (SWI 5)
@@ -814,8 +844,6 @@ Bit 6-4 & 2-0 is the priority, a value of 7 is the same as 0.
 6FF4 L		: 15:End Micro DMA Int (MicroDMA 1)
 6FF8 L		: 16:End Micro DMA Int (MicroDMA 2)
 6FFC L		: 17:End Micro DMA Int (MicroDMA 3)
-
-
 
 
 =============================================================================

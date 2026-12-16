@@ -133,7 +133,7 @@ void iBIOSHLE(int vector) {
 			bank = 0x800000;
 		}
 		int destination = rCodeL(0x38) + bank;
-		int source = rCodeL(0x3C) + bank;
+		int source = rCodeL(0x3C);
 
 		int count = rCodeW(0x34) * 256;
 		for (i = 0; i < count; i++) {
@@ -145,7 +145,7 @@ void iBIOSHLE(int vector) {
 		int block = getBlockFromAddress(destination);
 		markBlockDirty(rCodeB(0x30), block);
 
-		rCodeB(0x30) = 0;		// RA3 = SYS_SUCCESS
+		rCodeB(0x30) = 0;	// RA3 = SYS_SUCCESS
 	}
 		break;
 
@@ -168,6 +168,7 @@ void iBIOSHLE(int vector) {
 		t9StoreBX(0x80, address + 0x5555);
 		t9StoreBX(0xAA, address + 0x5555);
 		t9StoreBX(0x55, address + 0x2AAA);
+		t9StoreBX(0x30, address);
 		rCodeB(0x30) = 0;	// RA3 = SYS_SUCCESS
 	}
 		break;

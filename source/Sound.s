@@ -76,6 +76,8 @@ soundRender:					;@ r0=length, r1=pointer
 	stmfd sp!,{r0,lr}
 	ldr r2,=k2Audio_0
 	bl sn76496Mixer
+	ldr r0,[r1,#-4]
+	str r0,silenceWave
 	ldmfd sp!,{r0,lr}
 	bx lr
 
@@ -98,13 +100,14 @@ wavLoop:
 	add r12,r12,#1<<SHIFTVAL
 	subs r0,r0,#4
 	bhi wavLoop
+	str r3,silenceWave
 
 	ldmfd sp!,{r0,lr}
 	bx lr
 
 silenceMix:
 	mov r12,r0
-	ldr r2,=0x80008000
+	ldr r2,silenceWave
 silenceLoop:
 	subs r12,r12,#1
 	strpl r2,[r1],#4
@@ -151,6 +154,7 @@ T6W28_L_W:				;@ Sound left write
 ;@----------------------------------------------------------------------------
 pcmWritePtr:	.long 0
 pcmReadPtr:		.long 0
+silenceWave:	.long 0
 dacLeft:		.byte 0
 dacRight:		.byte 0
 	.space 2

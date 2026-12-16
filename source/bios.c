@@ -314,30 +314,35 @@ void resetHleBios(NgpHeader *cartHeader) {
 		t9StoreBX(cartHeader->name[i], 0x6C08 + i);
 	}
 
-	t9StoreBX(0x01, 0x6C58);
+	t9StoreBX(0x01, 0x6C55);		// 0x01 = Commercial game
+
+	i = 1;
 	t9StoreBX(0x00, 0x6C59);
 	// 32MBit cart?
 	if (gRomSize > 0x200000) {
-		t9StoreBX(0x03, 0x6C58);
-		t9StoreBX(0x03, 0x6C59);
+		i = 3;
+		t9StoreBX(i, 0x6C59);
 	}
 	else if (gRomSize > 0x100000) {
-		t9StoreBX(0x03, 0x6C58);
+		i = 3;
 	}
 	else if (gRomSize > 0x080000) {
-		t9StoreBX(0x02, 0x6C58);
+		i = 2;
 	}
+	t9StoreBX(i, 0x6C58);
 
-	t9StoreBX(0x01, 0x6C55);		// 0x01 = Commercial game
+	t9StoreWX(0xA5A5, 0x6C7A);		// Running mode
+	t9StoreWX(0x5AA5, 0x6C7C);		// Running mode
+
+	i = (4<<i)+2;					// 0x0A, 0x12 & 0x22
+	t9StoreBX(i, 0x6E86);			// Last Flash-Block index
+	t9StoreBX(1, 0x6E87);			// Flash Manufacturer
 
 	t9StoreWX(0x03FF, 0x6F80);		// Lots of battery power!
 
 	t9StoreBX(0x40, 0x6F84);		// "Power On" startup
 	t9StoreBX(0x00, 0x6F85);		// No shutdown request
 	t9StoreBX(0x00, 0x6F86);		// No user answer (?)
-
-	t9StoreWX(0xA5A5, 0x6C7A);		// Running mode
-	t9StoreWX(0x5AA5, 0x6C7C);		// Running mode
 
 	// Color Mode Selection: 0x00 = B&W, 0x10 = Colour
 	int color = cartHeader->mode;

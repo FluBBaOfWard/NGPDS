@@ -320,10 +320,25 @@ notLowBatt:
 	and r1,r0,#0x0F
 	cmp r1,#0x0A
 	addpl r0,r0,#0x06
-	cmp r0,#0x32
-	movpl r0,#0
+	ldrb r1,[r2,#0x97]			;@ WeekDay / Leap Year
+	and r1,r1,#0x37
+	add r1,r1,#1
+	and r3,r1,#0xF
+	cmp r3,#7
+	andpl r1,r1,#0x30
+	strb r1,[r2,#0x97]			;@ WeekDay / Leap Year
+	ldrb r3,[r2,#0x92]			;@ Month
+	cmp r3,#0x10				;@ Convert packed BCD month to a table index.
+	subpl r3,r3,#6
+	cmp r3,#2					;@ February?
+	tsteq r1,#0x30				;@ Check for leap year
+	adrne r1,daysInMonth-1
+	ldrbne r1,[r1,r3]
+	moveq r1,#0x29				;@ 29 days in Feb on leap years
+	cmp r0,r1
+	movhi r0,#1
 	strb r0,[r2,#0x93]			;@ Days
-	bmi checkForAlarm
+	ble checkForAlarm
 
 	ldrb r0,[r2,#0x92]			;@ Months
 	add r0,r0,#0x01
@@ -333,6 +348,23 @@ notLowBatt:
 	cmp r0,#0x13
 	movpl r0,#1
 	strb r0,[r2,#0x92]			;@ Months
+	bmi checkForAlarm
+
+	ldrb r0,[r2,#0x91]			;@ Year
+	add r0,r0,#0x01
+	and r1,r0,#0x0F
+	cmp r1,#0x0A
+	addpl r0,r0,#0x06
+	cmp r0,#0xA0
+	movpl r0,#0
+	strb r0,[r2,#0x91]			;@ Year
+	ldrb r1,[r2,#0x97]			;@ WeekDay / Leap Year
+	and r0,r0,#0x13				;@ We only need lowest bit of top nybble
+	add r0,r0,r0,lsr#3
+	and r0,r0,#3
+	and r1,r1,#7
+	orr r1,r1,r0,lsl#4
+	strb r1,[r2,#0x97]			;@ WeekDay / Leap Year
 
 checkForAlarm:
 	ldrb r0,[r2,#0x96]			;@ Seconds

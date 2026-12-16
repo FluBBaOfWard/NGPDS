@@ -341,7 +341,7 @@ void saveNVRAM() {
 }
 
 void loadState() {
-	loadDeviceState(folderName);
+	loadDeviceState(folderName, false);
 }
 
 void saveState() {

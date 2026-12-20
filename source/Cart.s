@@ -70,11 +70,12 @@ machineInit: 				;@ Called from C
 
 	ldr r4,=romSpacePtr
 #ifdef EMBEDDED_ROM
-	ldr r0,=ROM_Space
-	str r0,[r4]
+	ldr r1,=ROM_Space
+	str r1,[r4]
 	mov r0,#ROM_SpaceEnd-ROM_Space
-	ldr r1,=gRomSize
-	str r0,[r1]
+	ldr r2,=gRomSize
+	str r0,[r2]
+	bl ngpFlashInit
 //	ldr r0,=biosSpace
 	ldr r0,=biosSpaceColor
 //	ldr r1,=g_BIOSBASE_BNW
@@ -131,8 +132,6 @@ loadCart: 					;@ Called from C:  r0=emuflags
 	stmfd sp!,{lr}
 	str r0,emuFlags
 
-	ldr r0,gRomSize
-	ldr r1,romSpacePtr
 	bl ngpFlashReset
 	bl hacksInit
 

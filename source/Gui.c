@@ -16,7 +16,7 @@
 #include "K2GE/Version.h"
 #include "K2Audio/Version.h"
 
-#define EMUVERSION "V0.6.1 2026-12-16"
+#define EMUVERSION "V0.6.1 2026-12-20"
 
 void hacksInit(void);
 

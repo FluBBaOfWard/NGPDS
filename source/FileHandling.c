@@ -417,6 +417,7 @@ bool loadGame(const char *gameName) {
 			tlcs9000MemInit(romSpacePtr);
 			checkMachine();
 			setEmuSpeed(0);
+			ngpFlashInit(gRomSize, romSpacePtr);
 			loadCart(emuFlags);
 			gameInserted = true;
 			if (emuSettings & AUTOLOAD_NVRAM) {

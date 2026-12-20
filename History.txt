@@ -1,6 +1,9 @@
 NGPDS revision history
 -=-=-=-=-=-=-=-=-=-=-=-
 
+V0.6.1 - 2026-12-20 (FluBBa)
+	Fixed a few things with the HLE BIOS.
+	Fixed the RTC a bit.
 
 V0.6.0 - 2026-09-17 (FluBBa)
 	Ported from devkitARM to BlocksDS, smaller binary.

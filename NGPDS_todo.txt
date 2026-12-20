@@ -5,7 +5,6 @@ NGPDS Todo
 	Add border image for NGP mono.
 	Better palette mapping, make it look real.
 	BIOS setting Auto/Off?
-	Use CLZ for memory mapping.
 	Emulate second flash chip!
 
 	Add SWI & Interrupt to BiosHLE.

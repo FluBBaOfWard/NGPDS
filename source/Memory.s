@@ -148,20 +148,18 @@ push8:
 ;@----------------------------------------------------------------------------
 t9StoreB_mem:				;@ r0=value, t9Mem=address
 ;@----------------------------------------------------------------------------
-	movs r2,t9Mem,lsr#8
-	beq t9StoreB_Low
-	movs r2,r2,lsr#6
-	cmp r2,#1
-	beq t9StoreB_ram
-	cmp r2,#2
-	beq t9StoreB_vram
-	mov r2,r2,lsr#7
-	cmp r2,#1
-	beq FlashWriteLO
-	cmp r2,#4
-	beq FlashWriteHI
-	bhi rom_W
-	b empty_W
+	clz r2,t9Mem
+	ldr pc,[pc,r2,lsl#2]
+	nop
+	.long empty_W
+	.long empty_W, empty_W, empty_W, empty_W, empty_W, empty_W, empty_W, hiRomBios_W
+	.long empty_W, FlashWriteLO, empty_W, empty_W, empty_W, empty_W, empty_W, t9StoreB_vram
+	.long t9StoreB_ram, empty_W, empty_W, empty_W, empty_W, empty_W, empty_W, t9StoreB_Low
+	.long t9StoreB_Low, t9StoreB_Low, t9StoreB_Low, t9StoreB_Low, t9StoreB_Low, t9StoreB_Low, t9StoreB_Low, t9StoreB_Low
+hiRomBios_W:
+	cmp t9Mem,#0x00A00000
+	bcc FlashWriteHI
+	b rom_W
 ;@----------------------------------------------------------------------------
 push16:
 ;@----------------------------------------------------------------------------
@@ -275,20 +273,19 @@ t9LoadB_mem:
 ;@----------------------------------------------------------------------------
 t9LoadB:					;@ r0=address
 ;@----------------------------------------------------------------------------
-	movs r2,r0,lsr#8
-	beq t9LoadB_Low
-	movs r2,r2,lsr#6
-	cmp r2,#1
-	beq tlcs_ram_R
-	cmp r2,#2
-	beq tlcs_vram_R
-	mov r2,r2,lsr#7
-	cmp r2,#1
-	beq FlashReadByteLo
-	cmp r2,#4
-	beq FlashReadByteHi
-	cmp r2,#7
-	beq tlcs_bios_R
+	clz r2,r0
+	ldr pc,[pc,r2,lsl#2]
+	nop
+	.long empty_R
+	.long empty_R, empty_R, empty_R, empty_R, empty_R, empty_R, empty_R, hiRomBios_R
+	.long empty_R, FlashReadByteLo, empty_R, empty_R, empty_R, empty_R, empty_R, tlcs_vram_R
+	.long tlcs_ram_R, empty_R, empty_R, empty_R, empty_R, empty_R, empty_R, t9LoadB_Low
+	.long t9LoadB_Low, t9LoadB_Low, t9LoadB_Low, t9LoadB_Low, t9LoadB_Low, t9LoadB_Low, t9LoadB_Low, t9LoadB_Low
+hiRomBios_R:
+	cmp r0,#0x00A00000
+	bcc FlashReadByteHi
+	cmp r0,#0x00F00000
+	bcs tlcs_bios_R
 	b empty_R
 ;@----------------------------------------------------------------------------
 //srcExW:
